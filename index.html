@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Portal</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      color: #333;
+    }
+    nav {
+      background: #0d6efd;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      color: white;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 10px;
+      font-weight: 500;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    footer {
+      background: #333;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 30px;
+    }
+    section {
+      display: none;
+      padding: 30px;
+    }
+    section.active {
+      display: block;
+    }
+    .home {
+      text-align: center;
+      background-image: url('https://wallpapercave.com/wp/wp9156904.jpg');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      height: 80vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+    }
+    .home .btns a {
+      background: #333;
+      padding: 10px 20px;
+      border-radius: 5px;
+      color: white;
+      margin: 10px;
+      text-decoration: none;
+    }
+    .job-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .job-card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .job-card button {
+      background: #0d6efd;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .form-container {
+      max-width: 400px;
+      margin: 40px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      background: #333;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div><strong>Job Portal</strong></div>
+    <div>
+      <a href="#" onclick="showSection('home')">Home</a>
+      <a href="#" onclick="showSection('jobs')">Jobs</a>
+      <a href="#" onclick="showSection('apply')">Apply</a>
+      <a href="#" onclick="showSection('contact')">Contact</a>
+      <a href="#" onclick="showSection('login')">Login</a>
+      <a href="#" onclick="showSection('register')">Register</a>
+    </div>
+  </nav>
+
+  <!-- Home -->
+  <section id="home" class="home active">
+    <h1>Welcome to My Job Portal 🚀</h1>
+    <p>Find your dream job here.</p>
+    <div class="btns">
+      <a href="#" onclick="showSection('login')">Login</a>
+      <a href="#" onclick="showSection('register')">Register</a>
+    </div>
+  </section>
+
+  <!-- Jobs -->
+  <section id="jobs">
+    <h1 style="text-align:center;">Available Jobs</h1>
+    <div class="job-list" id="jobList"></div>
+  </section>
+
+  <!-- Apply -->
+  <section id="apply">
+    <h1 style="text-align:center;">Apply for Jobs</h1>
+    <div class="job-list" id="applyList"></div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h1 style="text-align:center;">📞 Contact Us</h1>
+    <div class="form-container">
+      <p><strong>Address:</strong> 123 Tech Park, Hitech City, Hyderabad</p>
+      <p><strong>Email:</strong> support@jobportal.com</p>
+      <p><strong>Phone:</strong> +91 98765 43210</p>
+      <form>
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea placeholder="Your Message" rows="4" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Login -->
+  <section id="login">
+    <div class="form-container">
+      <h1>Login</h1>
+      <input type="email" id="loginEmail" placeholder="Email" required>
+      <input type="password" id="loginPassword" placeholder="Password" required>
+      <button onclick="login()">Login</button>
+    </div>
+  </section>
+
+  <!-- Register -->
+  <section id="register">
+    <div class="form-container">
+      <h1>Register</h1>
+      <input type="text" placeholder="Full Name" required>
+      <input type="email" placeholder="Email" required>
+      <input type="password" placeholder="Password" required>
+      <button>Register</button>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> My Project. All rights reserved.
+  </footer>
+
+  <script>
+    // Navigation between sections
+    function showSection(id) {
+      document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+
+    // Display Jobs
+    const jobs = [
+      { title: "Frontend Developer", company: "Tech Solutions", location: "Bangalore", type: "Full-time", salary: "₹6 - 8 LPA" },
+      { title: "Backend Developer", company: "CodeWorks", location: "Hyderabad", type: "Part-time", salary: "₹25,000/month" },
+      { title: "Mobile App Developer", company: "Appify", location: "Remote", type: "Internship", salary: "₹15,000/month" },
+      { title: "Cloud Engineer", company: "CloudNet", location: "Chennai", type: "Full-time", salary: "₹10 - 15 LPA" }
+    ];
+
+    function loadJobs() {
+      const jobList = document.getElementById("jobList");
+      const applyList = document.getElementById("applyList");
+      jobs.forEach(job => {
+        const div = document.createElement("div");
+        div.className = "job-card";
+        div.innerHTML = `
+          <h2>${job.title}</h2>
+          <p><strong>Company:</strong> ${job.company}</p>
+          <p><strong>Location:</strong> ${job.location}</p>
+          <p><strong>Type:</strong> ${job.type}</p>
+          <p><strong>Salary:</strong> ${job.salary}</p>
+          <button onclick="alert('Applied for ${job.title}')">Apply</button>
+        `;
+        jobList.appendChild(div.cloneNode(true));
+        applyList.appendChild(div);
+      });
+    }
+
+    // Login Function
+    function login() {
+      const email = document.getElementById("loginEmail").value;
+      const pass = document.getElementById("loginPassword").value;
+      if (email === "user@example.com" && pass === "password123") {
+        alert("Login Successful!");
+        showSection("home");
+      } else {
+        alert("Invalid credentials!");
+      }
+    }
+
+    // Footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Load jobs on start
+    loadJobs();
+  </script>
+</body>
+</html>
